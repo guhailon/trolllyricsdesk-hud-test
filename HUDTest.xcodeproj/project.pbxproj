@@ -461,14 +461,14 @@
 		969595A508627F35A110362C /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CLANG_ENABLE_MODULES = YES;,
-				CLANG_ENABLE_OBJC_ARC = YES;,
-				CLANG_ENABLE_OBJC_WEAK = YES;,
-				GCC_C_LANGUAGE_STANDARD = gnu17;,
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;,
-				ONLY_ACTIVE_ARCH = YES;,
-				SDKROOT = iphoneos;,
-				TARGETED_DEVICE_FAMILY = 1;,
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 			};
 			name = Debug;
@@ -476,15 +476,15 @@
 		4C95F91A6D5CD87BB5DB8FDD /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CLANG_ENABLE_MODULES = YES;,
-				CLANG_ENABLE_OBJC_ARC = YES;,
-				CLANG_ENABLE_OBJC_WEAK = YES;,
-				GCC_C_LANGUAGE_STANDARD = gnu17;,
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;,
-				ONLY_ACTIVE_ARCH = YES;,
-				SDKROOT = iphoneos;,
-				TARGETED_DEVICE_FAMILY = 1;,
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";,
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				GCC_OPTIMIZATION_LEVEL = s;
 			};
 			name = Release;
@@ -492,29 +492,29 @@
 		A3FD2624D90AA76C1E18FB70 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = arm64;,
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";,
-				CLANG_ENABLE_MODULES = YES;,
-				CLANG_ENABLE_OBJC_ARC = YES;,
-				CLANG_ENABLE_OBJC_WEAK = YES;,
-				CODE_SIGN_ENTITLEMENTS = "HUDTest/HUDTest.entitlements";,
-				CODE_SIGN_IDENTITY = "";,
-				CODE_SIGN_STYLE = Manual;,
-				CODE_SIGNING_REQUIRED = NO;,
-				CURRENT_PROJECT_VERSION = 1;,
-				GCC_C_LANGUAGE_STANDARD = gnu17;,
-				GENERATE_INFOPLIST_FILE = NO;,
+				ARCHS = arm64;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_ENTITLEMENTS = "HUDTest/HUDTest.entitlements";
+				CODE_SIGN_IDENTITY = "";
+				CODE_SIGN_STYLE = Manual;
+				CODE_SIGNING_REQUIRED = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = NO;
 				HEADER_SEARCH_PATHS = (
 				"$(inherited)",
 				"$(SRCROOT)/HUDTest/headers",
-			);,
-				INFOPLIST_FILE = "HUDTest/Info.plist";,
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;,
+			);
+				INFOPLIST_FILE = "HUDTest/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 				"$(inherited)",
 				"@executable_path/Frameworks",
-			);,
-				MARKETING_VERSION = 0.1.0;,
+			);
+				MARKETING_VERSION = 0.1.0;
 				OTHER_LDFLAGS = (
 				"$(inherited)",
 				"-weak_framework",
@@ -523,11 +523,11 @@
 				GraphicsServices,
 				"-weak_framework",
 				SpringBoardServices,
-			);,
-				PRODUCT_BUNDLE_IDENTIFIER = com.guhailong.hudtest;,
-				PRODUCT_NAME = "$(TARGET_NAME)";,
-				SDKROOT = iphoneos;,
-				TARGETED_DEVICE_FAMILY = 1;,
+			);
+				PRODUCT_BUNDLE_IDENTIFIER = com.guhailong.hudtest;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 			};
 			name = Debug;
@@ -535,29 +535,29 @@
 		CB4CAEBFF1A865FD02635BC0 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = arm64;,
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";,
-				CLANG_ENABLE_MODULES = YES;,
-				CLANG_ENABLE_OBJC_ARC = YES;,
-				CLANG_ENABLE_OBJC_WEAK = YES;,
-				CODE_SIGN_ENTITLEMENTS = "HUDTest/HUDTest.entitlements";,
-				CODE_SIGN_IDENTITY = "";,
-				CODE_SIGN_STYLE = Manual;,
-				CODE_SIGNING_REQUIRED = NO;,
-				CURRENT_PROJECT_VERSION = 1;,
-				GCC_C_LANGUAGE_STANDARD = gnu17;,
-				GENERATE_INFOPLIST_FILE = NO;,
+				ARCHS = arm64;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_ENTITLEMENTS = "HUDTest/HUDTest.entitlements";
+				CODE_SIGN_IDENTITY = "";
+				CODE_SIGN_STYLE = Manual;
+				CODE_SIGNING_REQUIRED = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = NO;
 				HEADER_SEARCH_PATHS = (
 				"$(inherited)",
 				"$(SRCROOT)/HUDTest/headers",
-			);,
-				INFOPLIST_FILE = "HUDTest/Info.plist";,
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;,
+			);
+				INFOPLIST_FILE = "HUDTest/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 				"$(inherited)",
 				"@executable_path/Frameworks",
-			);,
-				MARKETING_VERSION = 0.1.0;,
+			);
+				MARKETING_VERSION = 0.1.0;
 				OTHER_LDFLAGS = (
 				"$(inherited)",
 				"-weak_framework",
@@ -566,11 +566,11 @@
 				GraphicsServices,
 				"-weak_framework",
 				SpringBoardServices,
-			);,
-				PRODUCT_BUNDLE_IDENTIFIER = com.guhailong.hudtest;,
-				PRODUCT_NAME = "$(TARGET_NAME)";,
-				SDKROOT = iphoneos;,
-				TARGETED_DEVICE_FAMILY = 1;,
+			);
+				PRODUCT_BUNDLE_IDENTIFIER = com.guhailong.hudtest;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 			};
 			name = Release;
