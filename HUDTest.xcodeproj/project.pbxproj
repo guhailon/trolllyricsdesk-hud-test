@@ -61,6 +61,13 @@
 			path = "HUDRootViewController.mm";
 			sourceTree = "<group>";
 		};
+		D4EBF624D3710C9CA9959EF2 /* HUDLyricsSnapshot.mm */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.cpp.objcpp;
+			name = "HUDLyricsSnapshot.mm";
+			path = "HUDLyricsSnapshot.mm";
+			sourceTree = "<group>";
+		};
 		090B73F270F0B44C0ED3DB30 /* MainApplication.mm */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.cpp.objcpp;
@@ -129,6 +136,13 @@
 			lastKnownFileType = sourcecode.c.h;
 			name = "HUDRootViewController.h";
 			path = "HUDRootViewController.h";
+			sourceTree = "<group>";
+		};
+		9A6D1644A1AFDA989C32D341 /* HUDLyricsSnapshot.h */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.h;
+			name = "HUDLyricsSnapshot.h";
+			path = "HUDLyricsSnapshot.h";
 			sourceTree = "<group>";
 		};
 		ED4AA35D148A6266B8B74F86 /* MainApplication.h */ = {
@@ -296,6 +310,10 @@
 			isa = PBXBuildFile;
 			fileRef = 34B2C4A4465265F902001231;
 		};
+		4592C39F18AD9933916E8FF0 /* HUDLyricsSnapshot.mm in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = D4EBF624D3710C9CA9959EF2;
+		};
 		E3CBDD7D8ED0B6EE42B98BB7 /* MainApplication.mm in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = 090B73F270F0B44C0ED3DB30;
@@ -347,6 +365,7 @@
 				CDBDDCA34E1FF317577120FA /* HUDMainApplicationDelegate.mm */,
 				8B92CFE133F6F08ECE2C30F5 /* HUDMainWindow.mm */,
 				34B2C4A4465265F902001231 /* HUDRootViewController.mm */,
+				D4EBF624D3710C9CA9959EF2 /* HUDLyricsSnapshot.mm */,
 				090B73F270F0B44C0ED3DB30 /* MainApplication.mm */,
 				7078CB941E6D246DC2B6ED7F /* MainApplicationDelegate.mm */,
 				64DCAE5E35CC5A51B2C8FE57 /* MainViewController.mm */,
@@ -357,6 +376,7 @@
 				1C899EBFBA8ECEA325DD9EB0 /* HUDMainApplicationDelegate.h */,
 				73C1CFD69C976772C2C56F7C /* HUDMainWindow.h */,
 				D889D6B03BB58A94FED86F93 /* HUDRootViewController.h */,
+				9A6D1644A1AFDA989C32D341 /* HUDLyricsSnapshot.h */,
 				ED4AA35D148A6266B8B74F86 /* MainApplication.h */,
 				624CEAD010301FDE66679F83 /* MainApplicationDelegate.h */,
 				0A8143A1A1B0E1BBB78C6C78 /* MainViewController.h */,
@@ -403,6 +423,7 @@
 				830611E99510EC9619F92A7C /* HUDMainApplicationDelegate.mm in Sources */,
 				FEDF4EBDA8D596F9A0BA73D7 /* HUDMainWindow.mm in Sources */,
 				A134CB378FD4EFF228B8E333 /* HUDRootViewController.mm in Sources */,
+				4592C39F18AD9933916E8FF0 /* HUDLyricsSnapshot.mm in Sources */,
 				E3CBDD7D8ED0B6EE42B98BB7 /* MainApplication.mm in Sources */,
 				5CDD2CE8A05F721165BF7F31 /* MainApplicationDelegate.mm in Sources */,
 				3DBAAB32A90ECFBF836712AC /* MainViewController.mm in Sources */,
@@ -509,7 +530,7 @@
 				CODE_SIGN_IDENTITY = "";
 				CODE_SIGN_STYLE = Manual;
 				CODE_SIGNING_REQUIRED = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GENERATE_INFOPLIST_FILE = NO;
 				HEADER_SEARCH_PATHS = (
@@ -522,7 +543,7 @@
 				"$(inherited)",
 				"@executable_path/Frameworks",
 			);
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.2.0;
 				OTHER_LDFLAGS = (
 				"$(inherited)",
 				"$(SRCROOT)/HUDTest/Private/BackBoardServices.tbd",
@@ -549,7 +570,7 @@
 				CODE_SIGN_IDENTITY = "";
 				CODE_SIGN_STYLE = Manual;
 				CODE_SIGNING_REQUIRED = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GENERATE_INFOPLIST_FILE = NO;
 				HEADER_SEARCH_PATHS = (
@@ -562,7 +583,7 @@
 				"$(inherited)",
 				"@executable_path/Frameworks",
 			);
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.2.0;
 				OTHER_LDFLAGS = (
 				"$(inherited)",
 				"$(SRCROOT)/HUDTest/Private/BackBoardServices.tbd",

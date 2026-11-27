@@ -3,13 +3,23 @@
 <plist version="1.0">
 <dict>
 	<!-- Minimal set for the HUD mechanism only. Every key is justified below.
-	     Deliberately NOT included: MediaRemote keys (no MediaRemote in v1),
-	     App Group (no shared container in v1), hid.* keys (no touch in v1),
-	     disallowControlCenter/NotificationCenter (not needed). -->
+	     Deliberately NOT included: MediaRemote keys (no MediaRemote in
+	     this project), hid.* keys (no touch in v1),
+	     disallowControlCenter/NotificationCenter (not needed).
+	     0.2.0 adds ONE key: App Group (snapshot transport, see below). -->
 
 	<!-- TrollStore identity -->
 	<key>application-identifier</key>
 	<string>com.guhailong.hudtest</string>
+
+	<!-- 0.2.0: App Group snapshot transport — the daemon READS the
+	     "lyric.snapshot" JSON the main TrollLyricsDesk app writes into
+	     group.com.hailong.TrollLyricsDesk (HUDLyricsSnapshot.mm).
+	     Read-only use; the daemon never writes the snapshot. -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.com.hailong.TrollLyricsDesk</string>
+	</array>
 
 	<!-- Sandbox escape + platform app: the app must spawn processes as root
 	     and write outside its container (daemon plist, PID/log files). -->

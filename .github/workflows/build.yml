@@ -57,29 +57,29 @@ jobs:
 
       - name: Package IPA
         run: |
-          rm -rf Payload HUD-Test-0.1.0.ipa
+          rm -rf Payload HUD-Test-0.2.0.ipa
           mkdir Payload
           cp -r build/HUDTest.xcarchive/Products/Applications/HUDTest.app Payload/
-          zip -qr HUD-Test-0.1.0.ipa Payload
-          ls -la HUD-Test-0.1.0.ipa
-          unzip -l HUD-Test-0.1.0.ipa
+          zip -qr HUD-Test-0.2.0.ipa Payload
+          ls -la HUD-Test-0.2.0.ipa
+          unzip -l HUD-Test-0.2.0.ipa
 
       - name: Package dSYM
         run: |
           ls -la build/HUDTest.xcarchive/dSYMs/
-          rm -f HUD-Test-0.1.0-dSYM.zip
-          zip -qr HUD-Test-0.1.0-dSYM.zip build/HUDTest.xcarchive/dSYMs
-          ls -la HUD-Test-0.1.0-dSYM.zip
-          unzip -l HUD-Test-0.1.0-dSYM.zip
+          rm -f HUD-Test-0.2.0-dSYM.zip
+          zip -qr HUD-Test-0.2.0-dSYM.zip build/HUDTest.xcarchive/dSYMs
+          ls -la HUD-Test-0.2.0-dSYM.zip
+          unzip -l HUD-Test-0.2.0-dSYM.zip
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: HUD-Test-0.1.0
-          path: HUD-Test-0.1.0.ipa
+          name: HUD-Test-0.2.0
+          path: HUD-Test-0.2.0.ipa
 
       - name: Upload dSYM artifact
         uses: actions/upload-artifact@v4
         with:
-          name: HUD-Test-0.1.0-dSYM
-          path: HUD-Test-0.1.0-dSYM.zip
+          name: HUD-Test-0.2.0-dSYM
+          path: HUD-Test-0.2.0-dSYM.zip

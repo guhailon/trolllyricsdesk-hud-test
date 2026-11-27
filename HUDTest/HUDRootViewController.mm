@@ -29,6 +29,7 @@
 #import "HUDLog.h"
 #import "HUDPaths.h"
 #import "HUDHelper.h"
+#import "HUDLyricsSnapshot.h"
 #import "SpringBoardServices.h"
 #import "UIApplication+Private.h"
 #import "LSApplicationWorkspace.h"
@@ -37,7 +38,7 @@
 extern char **environ;
 
 @interface HUDRootViewController ()
-- (void)updateTestLabel;
+- (void)updateDisplay;
 - (void)hudDidLock;
 - (void)hudDidUnlock;
 @end
@@ -108,6 +109,11 @@ static void SpringBoardLockStatusChanged(
     NSDate *_startDate;
     BOOL _isLocked;
     NSInteger _tickCount;
+    // 0.2.0 lyric state: last resolved display + song identity, for
+    // change-only logging (song change / entering / leaving fallback).
+    HUDLyricsDisplay *_lastLyrics;
+    NSString *_lastSongIdentity;
+    BOOL _inLyricsMode;
 }
 
 - (instancetype)init
@@ -162,7 +168,7 @@ static void SpringBoardLockStatusChanged(
     HUDLog(@"hud: unlocked, view shown");
     [self.view setHidden:NO];
     [self resetLoopTimer];
-    [self updateTestLabel];
+    [self updateDisplay];
 }
 
 - (void)protectedDataDidBecomeAvailable:(NSNotification *)note
@@ -202,25 +208,128 @@ static void SpringBoardLockStatusChanged(
         [_testLabel.trailingAnchor constraintEqualToAnchor:pill.trailingAnchor constant:-14],
     ]];
 
-    [self updateTestLabel];
+    [self updateDisplay];
     [self resetLoopTimer];
 }
 
-- (void)updateTestLabel
+- (void)updateDisplay
+{
+    // 0.2.0: read the shared snapshot once per tick (1s is enough — a
+    // lyric line lasts seconds). No snapshot / no music -> the old
+    // test text, never a blank window.
+    BOOL noMusic = NO;
+    NSString *reason = nil;
+    HUDLyricsDisplay *lyrics =
+        [HUDLyricsSnapshot currentDisplayAtDate:[NSDate date]
+                                        noMusic:&noMusic
+                                         reason:&reason];
+    if (!lyrics) {
+        if (_inLyricsMode) {
+            _inLyricsMode = NO;
+            _lastSongIdentity = nil;
+            _lastLyrics = nil;
+            HUDLog(@"hud: lyrics fallback (%@)", reason ?: @"no snapshot");
+        }
+        [self showFallbackText];
+        return;
+    }
+
+    // Song change: one log line, then keep quiet until the next change.
+    if (![lyrics.songIdentity isEqualToString:_lastSongIdentity]) {
+        _lastSongIdentity = lyrics.songIdentity;
+        HUDLog(@"hud: lyrics now %@ — %@ (%lu lines)",
+               lyrics.track, lyrics.artist,
+               (unsigned long)lyrics.lineCount);
+    }
+    if (!_inLyricsMode) {
+        _inLyricsMode = YES;
+    }
+    _lastLyrics = lyrics;
+
+    NSMutableAttributedString *text =
+        [[NSMutableAttributedString alloc] init];
+    NSDictionary *songAttrs = @{
+        NSFontAttributeName :
+            [UIFont systemFontOfSize:11 weight:UIFontWeightRegular],
+        NSForegroundColorAttributeName :
+            [[UIColor whiteColor] colorWithAlphaComponent:0.65],
+    };
+    NSDictionary *dimAttrs = @{
+        NSFontAttributeName :
+            [UIFont systemFontOfSize:11 weight:UIFontWeightRegular],
+        NSForegroundColorAttributeName :
+            [[UIColor whiteColor] colorWithAlphaComponent:0.45],
+    };
+    NSDictionary *currentAttrs = @{
+        NSFontAttributeName :
+            [UIFont boldSystemFontOfSize:17],
+        NSForegroundColorAttributeName : [UIColor whiteColor],
+    };
+    if (lyrics.songLine.length > 0) {
+        [text appendAttributedString:
+            [[NSAttributedString alloc] initWithString:lyrics.songLine
+                                            attributes:songAttrs]];
+        [text appendAttributedString:
+            [[NSAttributedString alloc] initWithString:@"\n"
+                                            attributes:songAttrs]];
+    }
+    if (lyrics.previousLine.length > 0) {
+        [text appendAttributedString:
+            [[NSAttributedString alloc] initWithString:lyrics.previousLine
+                                            attributes:dimAttrs]];
+        [text appendAttributedString:
+            [[NSAttributedString alloc] initWithString:@"\n"
+                                            attributes:dimAttrs]];
+    }
+    [text appendAttributedString:
+        [[NSAttributedString alloc] initWithString:lyrics.currentLine ?: @"♪"
+                                        attributes:currentAttrs]];
+    if (lyrics.nextLine.length > 0) {
+        [text appendAttributedString:
+            [[NSAttributedString alloc] initWithString:@"\n"
+                                            attributes:dimAttrs]];
+        [text appendAttributedString:
+            [[NSAttributedString alloc] initWithString:lyrics.nextLine
+                                            attributes:dimAttrs]];
+    }
+    _testLabel.attributedText = text;
+}
+
+// Fallback text, unchanged from the first release: fixed string +
+// seconds-since-start + lock state. Shown when there is no snapshot
+// (no music / main app not running / snapshot not yet written), so the
+// window is never blank.
+- (void)showFallbackText
 {
     NSTimeInterval elapsed = [[NSDate date] timeIntervalSinceDate:_startDate];
     NSString *lockText = _isLocked ? @"LOCKED" : @"UNLOCKED";
-    _testLabel.text = [NSString stringWithFormat:@"HUD TEST\nT+%.0fs · %@", elapsed, lockText];
+    _testLabel.attributedText = [[NSAttributedString alloc]
+        initWithString:[NSString stringWithFormat:@"HUD TEST\nT+%.0fs · %@",
+                        elapsed, lockText]
+        attributes:@{
+            NSFontAttributeName :
+                [UIFont monospacedDigitSystemFontOfSize:15
+                                                 weight:UIFontWeightSemibold],
+            NSForegroundColorAttributeName : [UIColor whiteColor],
+        }];
 }
 
 - (void)onTimerTick
 {
     _tickCount++;
-    [self updateTestLabel];
+    [self updateDisplay];
     // Throttled logging: state changes are logged at the moment they
     // happen; timer ticks at most once every 60s. No log spam.
     if (_tickCount % 60 == 0) {
-        HUDLog(@"hud: tick T+%.0fs (daemon alive)", [[NSDate date] timeIntervalSinceDate:_startDate]);
+        NSString *line = _lastLyrics.currentLine ?: @"";
+        if (line.length > 24) {
+            line = [[line substringToIndex:24]
+                stringByAppendingString:@"…"];
+        }
+        HUDLog(@"hud: tick T+%.0fs (daemon alive)%@",
+               [[NSDate date] timeIntervalSinceDate:_startDate],
+               line.length > 0 ?
+                   [NSString stringWithFormat:@" · %@", line] : @"");
     }
 }
 
