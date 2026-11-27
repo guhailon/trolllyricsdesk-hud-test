@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Self-check for the HUD Test project (Phase 2).
+"""Self-check for the HUD Test project (Phase 3).
 
 Run from the repo root:  python3 check_hudtest.py
 Checks: project file references exist, no hardcoded version in source,
 entitlements present with the required keys, LICENSE/README attribution
 present, the TrollSpeed reference clone is NOT tracked, no forbidden
-code (XExternalHUD / JetsamHelper / MediaRemote / App Group / silent-audio
-keepalive) in the new sources. Exit 0 = all PASS.
+code (XExternalHUD / JetsamHelper / MediaRemote / silent-audio
+keepalive) in the new sources. The App Group snapshot transport
+(group.com.hailong.TrollLyricsDesk, key "lyric.snapshot") IS required
+in 0.2.0 — it is the designed transport, not a forbidden dependency.
+Exit 0 = all PASS.
 """
 import os
 import re
@@ -82,8 +85,8 @@ check("$(MARKETING_VERSION)" in read(os.path.join(SRC, "Info.plist")),
       "Info.plist uses $(MARKETING_VERSION)")
 check("$(CURRENT_PROJECT_VERSION)" in read(os.path.join(SRC, "Info.plist")),
       "Info.plist uses $(CURRENT_PROJECT_VERSION)")
-check("MARKETING_VERSION = 0.1.0" in pbx_text, "pbxproj MARKETING_VERSION = 0.1.0")
-check("CURRENT_PROJECT_VERSION = 1" in pbx_text, "pbxproj CURRENT_PROJECT_VERSION = 1")
+check("MARKETING_VERSION = 0.2.0" in pbx_text, "pbxproj MARKETING_VERSION = 0.2.0")
+check("CURRENT_PROJECT_VERSION = 2" in pbx_text, "pbxproj CURRENT_PROJECT_VERSION = 2")
 check("PRODUCT_BUNDLE_IDENTIFIER = com.guhailong.hudtest" in pbx_text,
       "pbxproj bundle ID com.guhailong.hudtest")
 
@@ -105,10 +108,11 @@ required_keys = [
     "com.apple.runningboard.assertions.frontboard",
     "com.apple.security.exception.mach-lookup.global-name",
     "com.apple.security.iokit-user-client-class",
+    "com.apple.security.application-groups",
 ]
 for key in required_keys:
     check(key in ent, f"entitlements contain {key}")
-for absent in ["com.apple.mediaremote", "application-groups", "hid.client", "hid.manager"]:
+for absent in ["com.apple.mediaremote", "hid.client", "hid.manager"]:
     check(absent not in ent.lower(), f"entitlements do NOT contain {absent}")
 
 # --- 3b. vendored .tbd stubs (linked by path from OTHER_LDFLAGS) -------------
@@ -181,15 +185,19 @@ for dirpath, _dirs, files in os.walk(SRC):
 for needle, why in [
     ("BypassJetsamByProcess", "dead JetsamHelper code must not be copied"),
     ("JetsamHelper", "JetsamHelper must not be copied"),
-    ("MediaRemote", "no MediaRemote in v1"),
+    ("MediaRemote", "no MediaRemote in this project"),
     ("XExternalHUD", "XExternalHUD code must never be copied"),
     ("AVAudioEngine", "no silent-audio keepalive (proven insufficient)"),
-    ("com.hailong.TrollLyricsDesk", "no App Group dependency in v1"),
-    ("group.com.hailong", "no App Group dependency in v1"),
     ("FBScene", "no FrontBoard scene in the HUD route"),
     ("FBSystemShell", "no FrontBoard shell in the HUD route"),
 ]:
     check(needle not in sources, f"sources do NOT contain {needle} ({why})")
+# 0.2.0: the App Group snapshot transport is REQUIRED, not forbidden.
+# The daemon reads the snapshot the main app writes — same group, same key.
+check("lyric.snapshot" in sources,
+      'sources contain snapshot key "lyric.snapshot"')
+check("group.com.hailong.TrollLyricsDesk" in sources,
+      "sources contain App Group group.com.hailong.TrollLyricsDesk")
 check("BKSHIDEventRegisterEventCallback" not in sources_no_headers,
       "sources do NOT call BKSHIDEventRegisterEventCallback (no HID touch pipeline in v1)")
 
@@ -209,6 +217,9 @@ for needle, why in [
     ("SBSpringBoardDidLaunchNotification", "SpringBoard relaunch handler"),
     ("posix_spawnattr_set_persona_uid_np", "root persona spawn"),
     ("launchctl", "launchctl load/unload"),
+    ("lyric.snapshot", "snapshot key read from the App Group"),
+    ("application-groups", "App Group snapshot transport"),
+    ("group.com.hailong.TrollLyricsDesk", "shared App Group ID"),
 ]:
     check(needle in sources, f"sources contain {needle} ({why})")
 

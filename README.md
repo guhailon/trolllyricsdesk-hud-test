@@ -1,19 +1,24 @@
-# HUD Test — minimal backboard-hosted window test (Phase 2)
+# HUD Test — minimal backboard-hosted window test (Phase 3: lyrics via snapshot)
 
 A standalone test app that answers one question: **can a root launchd daemon
 hold a system-level floating window visible on the home screen, across app
 switches and lock/unlock, with zero dependencies?**
 
-- Bundle ID `com.guhailong.hudtest`, version 0.1.0 / build 1, "HUD Test".
+- Bundle ID `com.guhailong.hudtest`, version 0.2.0 / build 2, "HUD Test".
 - Same binary, two modes: no argument = a simple settings page (enable/disable
   the daemon, show its status from the PID file, show its log); `-hud` = the
   HUD daemon (hand-initialized UIKit, one-time window registration, never
   rebuilt). `-check` / `-exit` work via the PID file, like TrollSpeed.
-- The floating window shows only test text: a fixed string, a live counter
-  (seconds since the daemon started) and the lock state, refreshed by a 1s
-  timer. **No lyrics engine, no MediaRemote, no LRCLIB, no activation, no
-  touch in v1, no App Group dependency.** If the window stays visible and the
-  counter keeps ticking, the mechanism works; everything else is Phase 3.
+- The floating window shows the live lyric line when the main
+  TrollLyricsDesk app (1.0.6/build 28) is playing music: current line in
+  bold, song title (`歌名 · 歌手`) above it, previous/next line dimmed
+  below — read once a second from the shared App Group snapshot
+  (`lyric.snapshot`, see `docs/RUN_0.2.0.md`). With no music / no snapshot
+  it falls back to the old test text (`HUD TEST / T+Ns · UNLOCKED`), never
+  a blank window. **Still no MediaRemote, no LRCLIB, no activation, no
+  touch in the daemon** — the snapshot is written by the main app, the
+  daemon only reads it. The 0.1.0 mechanism (backboard window, root daemon)
+  is unchanged underneath.
 
 ## Architecture in one paragraph
 
@@ -95,6 +100,8 @@ HUDTest/            Xcode project (single app target, ObjC++)
   HUDLog.*          shared log file
   HUDMainApplication.* / HUDMainApplicationDelegate.* / HUDMainWindow.*
   HUDRootViewController.*   floating window content + lock handling
+                             (0.2.0: lyric display, fallback test text)
+  HUDLyricsSnapshot.*       read-only App Group snapshot reader (0.2.0)
   MainApplication.* / MainApplicationDelegate.* / MainViewController.*
   Info.plist / HUDTest.entitlements / HUDTestDaemon.plist
   headers/          TrollSpeed private-framework headers (MIT, attributed)
@@ -111,8 +118,8 @@ hidden_files/       reference clones — NEVER pushed (see .gitignore)
 
 ## Build
 
-Push to `main` → GitHub Actions builds on `macos-latest` and uploads
-`HUD-Test-0.1.0.ipa` + `HUD-Test-0.1.0-dSYM.zip` as run artifacts. No
+Push to `hud-0.2.0` → GitHub Actions builds on `macos-latest` and uploads
+`HUD-Test-0.2.0.ipa` + `HUD-Test-0.2.0-dSYM.zip` as run artifacts. No
 secrets needed. This VM has no Xcode, so a local "build" is the self-check
 only:
 
@@ -122,7 +129,8 @@ python3 check_hudtest.py
 
 ## Test
 
-See `TESTING.md` — install via TrollStore, Enable, then the 5-item matrix
-(home screen, app switch, lock→unlock, 10× lock→unlock, 30 min background).
-Send back the log file shown in the app (or
+See `TESTING.md` — install via TrollStore, Enable, then the lyric matrix
+(a–e: follow the line, song change, pause/resume, no-music fallback,
+lock→unlock with lyrics) plus the 0.1.0 five-item mechanism matrix kept
+as a regression. Send back the log file shown in the app (or
 `/var/mobile/Library/Caches/com.guhailong.hudtest.log`).
