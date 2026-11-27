@@ -525,12 +525,9 @@
 				MARKETING_VERSION = 0.1.0;
 				OTHER_LDFLAGS = (
 				"$(inherited)",
-				"-weak_framework",
-				BackBoardServices,
-				"-weak_framework",
-				GraphicsServices,
-				"-weak_framework",
-				SpringBoardServices,
+				"$(SRCROOT)/HUDTest/Private/BackBoardServices.tbd",
+				"$(SRCROOT)/HUDTest/Private/GraphicsServices.tbd",
+				"$(SRCROOT)/HUDTest/Private/SpringBoardServices.tbd",
 			);
 				PRODUCT_BUNDLE_IDENTIFIER = com.guhailong.hudtest;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -568,12 +565,9 @@
 				MARKETING_VERSION = 0.1.0;
 				OTHER_LDFLAGS = (
 				"$(inherited)",
-				"-weak_framework",
-				BackBoardServices,
-				"-weak_framework",
-				GraphicsServices,
-				"-weak_framework",
-				SpringBoardServices,
+				"$(SRCROOT)/HUDTest/Private/BackBoardServices.tbd",
+				"$(SRCROOT)/HUDTest/Private/GraphicsServices.tbd",
+				"$(SRCROOT)/HUDTest/Private/SpringBoardServices.tbd",
 			);
 				PRODUCT_BUNDLE_IDENTIFIER = com.guhailong.hudtest;
 				PRODUCT_NAME = "$(TARGET_NAME)";

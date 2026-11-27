@@ -111,6 +111,31 @@ for key in required_keys:
 for absent in ["com.apple.mediaremote", "application-groups", "hid.client", "hid.manager"]:
     check(absent not in ent.lower(), f"entitlements do NOT contain {absent}")
 
+# --- 3b. vendored .tbd stubs (linked by path from OTHER_LDFLAGS) -------------
+# Xcode 26.6's iOS SDK has no BackBoardServices/GraphicsServices/
+# SpringBoardServices .tbd, so minimal stubs ship in HUDTest/Private/
+# (same pattern as TrollLyricsDesk's Overlay/Private/*.tbd).
+tbd_symbols = {
+    "BackBoardServices.tbd": ["_BKSDisplayServicesStart"],
+    "GraphicsServices.tbd": ["_GSInitialize", "_GSEventInitialize", "_GSEventPushRunLoopMode"],
+    "SpringBoardServices.tbd": ["_SBSSpringBoardServerPort", "_SBGetScreenLockStatus"],
+}
+for tbd, syms in tbd_symbols.items():
+    p = os.path.join(SRC, "Private", tbd)
+    check(os.path.exists(p), f"vendored stub exists: HUDTest/Private/{tbd}")
+    if os.path.exists(p):
+        t = read(p)
+        check("!tapi-tbd-v3" in t, f"{tbd} is a tapi-tbd-v3 stub")
+        check("PrivateFrameworks/%s.framework/%s" % (tbd[:-4], tbd[:-4]) in t,
+              f"{tbd} install-name points at the on-device framework")
+        for s in syms:
+            check(s in t, f"{tbd} exports {s}")
+check("BackBoardServices.tbd" in pbx_text and "GraphicsServices.tbd" in pbx_text
+      and "SpringBoardServices.tbd" in pbx_text,
+      "pbxproj OTHER_LDFLAGS links the three vendored .tbd stubs")
+check("-weak_framework" not in pbx_text,
+      "pbxproj does NOT use -weak_framework (SDK has no such .tbd)")
+
 # --- 4. daemon plist template --------------------------------------------------
 daemon = read(os.path.join(SRC, "HUDTestDaemon.plist"))
 for key in ["com.guhailong.hudtest", "KeepAlive", "RunAtLoad", "UserName",

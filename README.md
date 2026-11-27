@@ -98,6 +98,10 @@ HUDTest/            Xcode project (single app target, ObjC++)
   MainApplication.* / MainApplicationDelegate.* / MainViewController.*
   Info.plist / HUDTest.entitlements / HUDTestDaemon.plist
   headers/          TrollSpeed private-framework headers (MIT, attributed)
+  Private/          minimal .tbd stubs for BackBoardServices,
+                    GraphicsServices, SpringBoardServices (Xcode 26.6's SDK
+                    ships no such .tbd; same pattern as TrollLyricsDesk's
+                    Overlay/Private/*.tbd)
 HUDTest.xcodeproj/  project + shared scheme
 .github/workflows/build.yml   macOS CI: archive unsigned, zsign, IPA + dSYM
 check_hudtest.py    self-check (run before pushing)
