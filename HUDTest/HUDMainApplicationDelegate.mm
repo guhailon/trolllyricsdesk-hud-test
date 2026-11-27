@@ -15,6 +15,7 @@
 #import "HUDMainWindow.h"
 #import "HUDRootViewController.h"
 #import "HUDLog.h"
+#import "SBSAccessibilityWindowHostingController.h"
 #import "UIWindow+Private.h"
 #import <objc/runtime.h>
 
