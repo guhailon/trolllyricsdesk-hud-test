@@ -1,0 +1,6 @@
+# Reference clones and build output — never pushed.
+hidden_files/
+build/
+*.ipa
+*.zip
+.DS_Store

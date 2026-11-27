@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""Self-check for the HUD Test project (Phase 2).
+
+Run from the repo root:  python3 check_hudtest.py
+Checks: project file references exist, no hardcoded version in source,
+entitlements present with the required keys, LICENSE/README attribution
+present, the TrollSpeed reference clone is NOT tracked, no forbidden
+code (XExternalHUD / JetsamHelper / MediaRemote / App Group / silent-audio
+keepalive) in the new sources. Exit 0 = all PASS.
+"""
+import os
+import re
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(ROOT, "HUDTest")
+fails = []
+
+
+def check(cond, msg):
+    print(("PASS " if cond else "FAIL ") + msg)
+    if not cond:
+        fails.append(msg)
+
+
+def read(path):
+    with open(path, encoding="utf-8", errors="replace") as f:
+        return f.read()
+
+
+# --- 1. project file references exist --------------------------------------
+pbx = os.path.join(ROOT, "HUDTest.xcodeproj", "project.pbxproj")
+check(os.path.exists(pbx), "project.pbxproj exists")
+pbx_text = read(pbx) if os.path.exists(pbx) else ""
+missing = []
+for m in re.finditer(
+    r"isa = PBXFileReference;\n\t\t\tlastKnownFileType = [^;]+;\n\t\t\tname = \"([^\"]+)\";\n\t\t\tpath = \"([^\"]+)\";",
+    pbx_text,
+):
+    name, path = m.group(1), m.group(2)
+    if path.endswith((".framework", ".app")):
+        continue
+    found = any(
+        os.path.exists(os.path.join(ROOT, "HUDTest", p))
+        for p in (path, os.path.join("headers", path))
+    )
+    if not found:
+        missing.append(path)
+check(not missing, f"all pbxproj file refs exist on disk (missing: {missing})")
+check(pbx_text.count("{") == pbx_text.count("}"), "pbxproj braces balanced")
+defined = set(re.findall(r"^\t\t([0-9A-F]{24}) /\*", pbx_text, re.M))
+referenced = set(re.findall(r"\b([0-9A-F]{24})\b", pbx_text))
+check(not (referenced - defined), "all pbxproj UUID references defined")
+
+# --- 2. no hardcoded version in source --------------------------------------
+# Version lives only in project.pbxproj (MARKETING_VERSION / CURRENT_PROJECT_VERSION)
+# and is read from the bundle at runtime (MainViewController). Info.plist uses
+# $(MARKETING_VERSION) / $(CURRENT_PROJECT_VERSION) placeholders.
+bad_version = []
+for dirpath, _dirs, files in os.walk(SRC):
+    for fn in files:
+        if fn.endswith((".mm", ".h")):
+            p = os.path.join(dirpath, fn)
+            if "0.1.0" in read(p):
+                bad_version.append(os.path.relpath(p, ROOT))
+check(not bad_version, f"no hardcoded version in source (found in: {bad_version})")
+check("$(MARKETING_VERSION)" in read(os.path.join(SRC, "Info.plist")),
+      "Info.plist uses $(MARKETING_VERSION)")
+check("$(CURRENT_PROJECT_VERSION)" in read(os.path.join(SRC, "Info.plist")),
+      "Info.plist uses $(CURRENT_PROJECT_VERSION)")
+check("MARKETING_VERSION = 0.1.0" in pbx_text, "pbxproj MARKETING_VERSION = 0.1.0")
+check("CURRENT_PROJECT_VERSION = 1" in pbx_text, "pbxproj CURRENT_PROJECT_VERSION = 1")
+check("PRODUCT_BUNDLE_IDENTIFIER = com.guhailong.hudtest" in pbx_text,
+      "pbxproj bundle ID com.guhailong.hudtest")
+
+# --- 3. entitlements ---------------------------------------------------------
+ent = read(os.path.join(SRC, "HUDTest.entitlements"))
+required_keys = [
+    "com.apple.private.security.no-sandbox",
+    "platform-application",
+    "get-task-allow",
+    "com.apple.frontboard.launchapplications",
+    "com.apple.backboard.client",
+    "com.apple.QuartzCore.displayable-context",
+    "com.apple.QuartzCore.secure-mode",
+    "com.apple.springboard.accessibility-window-hosting",
+    "com.apple.springboard-ui.client",
+    "com.apple.private.kernel.jetsam",
+    "com.apple.private.memorystatus",
+    "com.apple.private.persona-mgmt",
+    "com.apple.runningboard.assertions.frontboard",
+    "com.apple.security.exception.mach-lookup.global-name",
+    "com.apple.security.iokit-user-client-class",
+]
+for key in required_keys:
+    check(key in ent, f"entitlements contain {key}")
+for absent in ["com.apple.mediaremote", "application-groups", "hid.client", "hid.manager"]:
+    check(absent not in ent.lower(), f"entitlements do NOT contain {absent}")
+
+# --- 4. daemon plist template --------------------------------------------------
+daemon = read(os.path.join(SRC, "HUDTestDaemon.plist"))
+for key in ["com.guhailong.hudtest", "KeepAlive", "RunAtLoad", "UserName",
+            "<string>root</string>", "ProcessType", "Interactive",
+            "ThrottleInterval", "EnablePressuredExit", "RunningBoard"]:
+    check(key in daemon, f"daemon plist contains {key}")
+check('"-hud"' in daemon or "<string>-hud</string>" in daemon,
+      "daemon plist runs -hud")
+
+# --- 5. LICENSE / README attribution -------------------------------------------
+lic = read(os.path.join(ROOT, "LICENSE"))
+check("Lessica" in lic and "2023" in lic, "LICENSE names Lessica (2023)")
+check("MIT License" in lic, "LICENSE is MIT text")
+check("顾海龙" in lic, "LICENSE names 顾海龙集团")
+readme = read(os.path.join(ROOT, "README.md"))
+check("Lessica" in readme and "TrollSpeed" in readme,
+      "README attributes TrollSpeed / Lessica")
+check("XExternalHUD" in readme and "NOT" in readme,
+      "README states XExternalHUD code was NOT used")
+
+# --- 6. reference clone must NOT be tracked -------------------------------------
+tracked = subprocess.run(
+    ["git", "ls-files"], cwd=ROOT, capture_output=True, text=True
+).stdout.splitlines() if os.path.isdir(os.path.join(ROOT, ".git")) else []
+check(not any(f.startswith("hidden_files/") for f in tracked),
+      "git ls-files contains no hidden_files/ entries")
+check(os.path.exists(os.path.join(ROOT, ".gitignore")), ".gitignore exists")
+check("hidden_files/" in read(os.path.join(ROOT, ".gitignore")),
+      ".gitignore excludes hidden_files/")
+
+# --- 7. forbidden code must not be in the new sources ---------------------------
+# headers/ holds TrollSpeed's private-framework declarations; a declaration
+# there is not a use, so the HID needle is checked only in real sources.
+sources = ""
+sources_no_headers = ""
+for dirpath, _dirs, files in os.walk(SRC):
+    for fn in files:
+        if fn.endswith((".mm", ".h")):
+            text = read(os.path.join(dirpath, fn))
+            sources += text
+            if "headers" not in os.path.relpath(dirpath, SRC).split(os.sep):
+                sources_no_headers += text
+for needle, why in [
+    ("BypassJetsamByProcess", "dead JetsamHelper code must not be copied"),
+    ("JetsamHelper", "JetsamHelper must not be copied"),
+    ("MediaRemote", "no MediaRemote in v1"),
+    ("XExternalHUD", "XExternalHUD code must never be copied"),
+    ("AVAudioEngine", "no silent-audio keepalive (proven insufficient)"),
+    ("com.hailong.TrollLyricsDesk", "no App Group dependency in v1"),
+    ("group.com.hailong", "no App Group dependency in v1"),
+    ("FBScene", "no FrontBoard scene in the HUD route"),
+    ("FBSystemShell", "no FrontBoard shell in the HUD route"),
+]:
+    check(needle not in sources, f"sources do NOT contain {needle} ({why})")
+check("BKSHIDEventRegisterEventCallback" not in sources_no_headers,
+      "sources do NOT call BKSHIDEventRegisterEventCallback (no HID touch pipeline in v1)")
+
+# --- 8. mechanism markers that MUST be present ----------------------------------
+for needle, why in [
+    ("10000010.0", "window level 10000010.0"),
+    ("registerWindowWithContextID", "one-time window registration"),
+    ("_isSystemWindow", "system window override"),
+    ("_isWindowServerHostingManaged", "hosting-managed override"),
+    ("_isSecure", "secure window override"),
+    ("com.apple.springboard.lockstate", "lock-state notification"),
+    ("GSInitialize()", "hand UIKit init: GSInitialize"),
+    ("BKSDisplayServicesStart()", "hand UIKit init: BKSDisplayServicesStart"),
+    ("UIApplicationInitialize()", "hand UIKit init: UIApplicationInitialize"),
+    ("__completeAndRunAsPlugin", "hand UIKit init: __completeAndRunAsPlugin"),
+    ("CFRunLoopRun()", "daemon run loop"),
+    ("SBSpringBoardDidLaunchNotification", "SpringBoard relaunch handler"),
+    ("posix_spawnattr_set_persona_uid_np", "root persona spawn"),
+    ("launchctl", "launchctl load/unload"),
+]:
+    check(needle in sources, f"sources contain {needle} ({why})")
+
+print()
+if fails:
+    print("FAILURES: %d" % len(fails))
+    sys.exit(1)
+print("ALL CHECKS PASSED")

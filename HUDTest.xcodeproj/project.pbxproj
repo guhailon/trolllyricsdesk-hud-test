@@ -1,0 +1,598 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		C340143948164033B1E43F03 /* main.mm */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.cpp.objcpp;
+			name = "main.mm";
+			path = "main.mm";
+			sourceTree = "<group>";
+		};
+		00BDA3660C96D5F669B90A0F /* HUDLog.mm */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.cpp.objcpp;
+			name = "HUDLog.mm";
+			path = "HUDLog.mm";
+			sourceTree = "<group>";
+		};
+		925A57CFE5E5DEDFCE4647B7 /* HUDPaths.mm */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.cpp.objcpp;
+			name = "HUDPaths.mm";
+			path = "HUDPaths.mm";
+			sourceTree = "<group>";
+		};
+		4D8D4473FD9B475336A1C058 /* HUDHelper.mm */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.cpp.objcpp;
+			name = "HUDHelper.mm";
+			path = "HUDHelper.mm";
+			sourceTree = "<group>";
+		};
+		C75948DEF511C664FD69BEC7 /* HUDMainApplication.mm */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.cpp.objcpp;
+			name = "HUDMainApplication.mm";
+			path = "HUDMainApplication.mm";
+			sourceTree = "<group>";
+		};
+		CDBDDCA34E1FF317577120FA /* HUDMainApplicationDelegate.mm */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.cpp.objcpp;
+			name = "HUDMainApplicationDelegate.mm";
+			path = "HUDMainApplicationDelegate.mm";
+			sourceTree = "<group>";
+		};
+		8B92CFE133F6F08ECE2C30F5 /* HUDMainWindow.mm */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.cpp.objcpp;
+			name = "HUDMainWindow.mm";
+			path = "HUDMainWindow.mm";
+			sourceTree = "<group>";
+		};
+		34B2C4A4465265F902001231 /* HUDRootViewController.mm */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.cpp.objcpp;
+			name = "HUDRootViewController.mm";
+			path = "HUDRootViewController.mm";
+			sourceTree = "<group>";
+		};
+		090B73F270F0B44C0ED3DB30 /* MainApplication.mm */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.cpp.objcpp;
+			name = "MainApplication.mm";
+			path = "MainApplication.mm";
+			sourceTree = "<group>";
+		};
+		7078CB941E6D246DC2B6ED7F /* MainApplicationDelegate.mm */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.cpp.objcpp;
+			name = "MainApplicationDelegate.mm";
+			path = "MainApplicationDelegate.mm";
+			sourceTree = "<group>";
+		};
+		64DCAE5E35CC5A51B2C8FE57 /* MainViewController.mm */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.cpp.objcpp;
+			name = "MainViewController.mm";
+			path = "MainViewController.mm";
+			sourceTree = "<group>";
+		};
+		B6DE0C6AB7F2524A3046C6B2 /* HUDLog.h */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.h;
+			name = "HUDLog.h";
+			path = "HUDLog.h";
+			sourceTree = "<group>";
+		};
+		3754110EF00E6660A7F5D6D4 /* HUDPaths.h */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.h;
+			name = "HUDPaths.h";
+			path = "HUDPaths.h";
+			sourceTree = "<group>";
+		};
+		3978FDBE4231386FAC4FE3B8 /* HUDHelper.h */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.h;
+			name = "HUDHelper.h";
+			path = "HUDHelper.h";
+			sourceTree = "<group>";
+		};
+		C905F2E5F674D70DC757E1FA /* HUDMainApplication.h */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.h;
+			name = "HUDMainApplication.h";
+			path = "HUDMainApplication.h";
+			sourceTree = "<group>";
+		};
+		1C899EBFBA8ECEA325DD9EB0 /* HUDMainApplicationDelegate.h */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.h;
+			name = "HUDMainApplicationDelegate.h";
+			path = "HUDMainApplicationDelegate.h";
+			sourceTree = "<group>";
+		};
+		73C1CFD69C976772C2C56F7C /* HUDMainWindow.h */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.h;
+			name = "HUDMainWindow.h";
+			path = "HUDMainWindow.h";
+			sourceTree = "<group>";
+		};
+		D889D6B03BB58A94FED86F93 /* HUDRootViewController.h */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.h;
+			name = "HUDRootViewController.h";
+			path = "HUDRootViewController.h";
+			sourceTree = "<group>";
+		};
+		ED4AA35D148A6266B8B74F86 /* MainApplication.h */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.h;
+			name = "MainApplication.h";
+			path = "MainApplication.h";
+			sourceTree = "<group>";
+		};
+		624CEAD010301FDE66679F83 /* MainApplicationDelegate.h */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.h;
+			name = "MainApplicationDelegate.h";
+			path = "MainApplicationDelegate.h";
+			sourceTree = "<group>";
+		};
+		0A8143A1A1B0E1BBB78C6C78 /* MainViewController.h */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.h;
+			name = "MainViewController.h";
+			path = "MainViewController.h";
+			sourceTree = "<group>";
+		};
+		B4865246624EDBCE5F301E26 /* BackboardServices.h */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.h;
+			name = "BackboardServices.h";
+			path = "BackboardServices.h";
+			sourceTree = "<group>";
+		};
+		C487D68F8486E38FBA3EEA87 /* SpringBoardServices.h */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.h;
+			name = "SpringBoardServices.h";
+			path = "SpringBoardServices.h";
+			sourceTree = "<group>";
+		};
+		E438DDC214025D749C7B059A /* UIApplication+Private.h */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.h;
+			name = "UIApplication+Private.h";
+			path = "UIApplication+Private.h";
+			sourceTree = "<group>";
+		};
+		2E4E7B3BC910CEE2196EACC7 /* UIWindow+Private.h */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.h;
+			name = "UIWindow+Private.h";
+			path = "UIWindow+Private.h";
+			sourceTree = "<group>";
+		};
+		015060759D8A80EF4748D883 /* LSApplicationProxy.h */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.h;
+			name = "LSApplicationProxy.h";
+			path = "LSApplicationProxy.h";
+			sourceTree = "<group>";
+		};
+		4A002E19966AE3D447C8F5F9 /* LSApplicationWorkspace.h */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.h;
+			name = "LSApplicationWorkspace.h";
+			path = "LSApplicationWorkspace.h";
+			sourceTree = "<group>";
+		};
+		4565E84ADD1DC6D7ED2B14DB /* IOKit+SPI.h */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.h;
+			name = "IOKit+SPI.h";
+			path = "IOKit+SPI.h";
+			sourceTree = "<group>";
+		};
+		1F34229C93ECBD07AAB7656A /* Info.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			name = "Info.plist";
+			path = "Info.plist";
+			sourceTree = "<group>";
+		};
+		7F607CA4DD4730D56E91D59F /* HUDTest.entitlements */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.entitlements;
+			name = "HUDTest.entitlements";
+			path = "HUDTest.entitlements";
+			sourceTree = "<group>";
+		};
+		5CCB22B095007C32C6A0DAA7 /* HUDTestDaemon.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			name = "HUDTestDaemon.plist";
+			path = "HUDTestDaemon.plist";
+			sourceTree = "<group>";
+		};
+		6F8C65C8DF9FA0EAD13B6F62 /* UIKit.framework */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = wrapper.framework;
+			name = "UIKit.framework";
+			path = "System/Library/Frameworks/UIKit.framework";
+			sourceTree = SDKROOT;
+		};
+		1A9666144AF3B8129DBE2208 /* Foundation.framework */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = wrapper.framework;
+			name = "Foundation.framework";
+			path = "System/Library/Frameworks/Foundation.framework";
+			sourceTree = SDKROOT;
+		};
+		92B88C3C7A983B67BF30DC7C /* CoreGraphics.framework */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = wrapper.framework;
+			name = "CoreGraphics.framework";
+			path = "System/Library/Frameworks/CoreGraphics.framework";
+			sourceTree = SDKROOT;
+		};
+		836AA7AF26E397B03014ED83 /* QuartzCore.framework */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = wrapper.framework;
+			name = "QuartzCore.framework";
+			path = "System/Library/Frameworks/QuartzCore.framework";
+			sourceTree = SDKROOT;
+		};
+		8EB2683D412FEDBE59F4EC85 /* HUDTest.app */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = wrapper.application;
+			name = "HUDTest.app";
+			path = "HUDTest.app";
+			sourceTree = "<group>";
+		};
+		8CDD4C00B0AAF8AC7D295967 /* main.mm in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = C340143948164033B1E43F03;
+		};
+		F4A0C8062AC032D023BE9494 /* HUDLog.mm in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 00BDA3660C96D5F669B90A0F;
+		};
+		1998E811267D0B4E33B616AB /* HUDPaths.mm in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 925A57CFE5E5DEDFCE4647B7;
+		};
+		DB97DF885315A7F566E85B18 /* HUDHelper.mm in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 4D8D4473FD9B475336A1C058;
+		};
+		2BED2DD7F60119D7649ECCD5 /* HUDMainApplication.mm in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = C75948DEF511C664FD69BEC7;
+		};
+		830611E99510EC9619F92A7C /* HUDMainApplicationDelegate.mm in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = CDBDDCA34E1FF317577120FA;
+		};
+		FEDF4EBDA8D596F9A0BA73D7 /* HUDMainWindow.mm in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 8B92CFE133F6F08ECE2C30F5;
+		};
+		A134CB378FD4EFF228B8E333 /* HUDRootViewController.mm in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 34B2C4A4465265F902001231;
+		};
+		E3CBDD7D8ED0B6EE42B98BB7 /* MainApplication.mm in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 090B73F270F0B44C0ED3DB30;
+		};
+		5CDD2CE8A05F721165BF7F31 /* MainApplicationDelegate.mm in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 7078CB941E6D246DC2B6ED7F;
+		};
+		3DBAAB32A90ECFBF836712AC /* MainViewController.mm in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 64DCAE5E35CC5A51B2C8FE57;
+		};
+		254535C656DC6F85A8E4DBD1 /* UIKit.framework in Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = 6F8C65C8DF9FA0EAD13B6F62;
+		};
+		A1C450DEB50DF1EC2656D2CF /* Foundation.framework in Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = 1A9666144AF3B8129DBE2208;
+		};
+		EB9448FF6FFB462EDC6AB8C7 /* CoreGraphics.framework in Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = 92B88C3C7A983B67BF30DC7C;
+		};
+		1F26F8E74E26236D93A21A6D /* QuartzCore.framework in Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = 836AA7AF26E397B03014ED83;
+		};
+		59E2FFD46D0C7CF9B2EE75D0 /* HUDTestDaemon.plist in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = 5CCB22B095007C32C6A0DAA7;
+		};
+		518DA81DB9B99529C0C0AEBE /* HUDTest */ = {
+			isa = PBXGroup;
+			children = (
+				4BDAA74D1B42FC856B0B3441 /* HUDTest */,
+				2F3A6B1E78F896718625FF06 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		4BDAA74D1B42FC856B0B3441 /* HUDTest */ = {
+			isa = PBXGroup;
+			children = (
+				C340143948164033B1E43F03 /* main.mm */,
+				00BDA3660C96D5F669B90A0F /* HUDLog.mm */,
+				925A57CFE5E5DEDFCE4647B7 /* HUDPaths.mm */,
+				4D8D4473FD9B475336A1C058 /* HUDHelper.mm */,
+				C75948DEF511C664FD69BEC7 /* HUDMainApplication.mm */,
+				CDBDDCA34E1FF317577120FA /* HUDMainApplicationDelegate.mm */,
+				8B92CFE133F6F08ECE2C30F5 /* HUDMainWindow.mm */,
+				34B2C4A4465265F902001231 /* HUDRootViewController.mm */,
+				090B73F270F0B44C0ED3DB30 /* MainApplication.mm */,
+				7078CB941E6D246DC2B6ED7F /* MainApplicationDelegate.mm */,
+				64DCAE5E35CC5A51B2C8FE57 /* MainViewController.mm */,
+				B6DE0C6AB7F2524A3046C6B2 /* HUDLog.h */,
+				3754110EF00E6660A7F5D6D4 /* HUDPaths.h */,
+				3978FDBE4231386FAC4FE3B8 /* HUDHelper.h */,
+				C905F2E5F674D70DC757E1FA /* HUDMainApplication.h */,
+				1C899EBFBA8ECEA325DD9EB0 /* HUDMainApplicationDelegate.h */,
+				73C1CFD69C976772C2C56F7C /* HUDMainWindow.h */,
+				D889D6B03BB58A94FED86F93 /* HUDRootViewController.h */,
+				ED4AA35D148A6266B8B74F86 /* MainApplication.h */,
+				624CEAD010301FDE66679F83 /* MainApplicationDelegate.h */,
+				0A8143A1A1B0E1BBB78C6C78 /* MainViewController.h */,
+				1F34229C93ECBD07AAB7656A /* Info.plist */,
+				7F607CA4DD4730D56E91D59F /* HUDTest.entitlements */,
+				5CCB22B095007C32C6A0DAA7 /* HUDTestDaemon.plist */,
+				A6C066253F0CCC106A90E90F /* headers */,
+			);
+			path = HUDTest;
+			sourceTree = "<group>";
+		};
+		A6C066253F0CCC106A90E90F /* headers */ = {
+			isa = PBXGroup;
+			children = (
+				B4865246624EDBCE5F301E26 /* BackboardServices.h */,
+				C487D68F8486E38FBA3EEA87 /* SpringBoardServices.h */,
+				E438DDC214025D749C7B059A /* UIApplication+Private.h */,
+				2E4E7B3BC910CEE2196EACC7 /* UIWindow+Private.h */,
+				015060759D8A80EF4748D883 /* LSApplicationProxy.h */,
+				4A002E19966AE3D447C8F5F9 /* LSApplicationWorkspace.h */,
+				4565E84ADD1DC6D7ED2B14DB /* IOKit+SPI.h */,
+			);
+			path = headers;
+			sourceTree = "<group>";
+		};
+		2F3A6B1E78F896718625FF06 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8EB2683D412FEDBE59F4EC85 /* HUDTest.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		7A70D71C385290AF96BF1031 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8CDD4C00B0AAF8AC7D295967 /* main.mm in Sources */,
+				F4A0C8062AC032D023BE9494 /* HUDLog.mm in Sources */,
+				1998E811267D0B4E33B616AB /* HUDPaths.mm in Sources */,
+				DB97DF885315A7F566E85B18 /* HUDHelper.mm in Sources */,
+				2BED2DD7F60119D7649ECCD5 /* HUDMainApplication.mm in Sources */,
+				830611E99510EC9619F92A7C /* HUDMainApplicationDelegate.mm in Sources */,
+				FEDF4EBDA8D596F9A0BA73D7 /* HUDMainWindow.mm in Sources */,
+				A134CB378FD4EFF228B8E333 /* HUDRootViewController.mm in Sources */,
+				E3CBDD7D8ED0B6EE42B98BB7 /* MainApplication.mm in Sources */,
+				5CDD2CE8A05F721165BF7F31 /* MainApplicationDelegate.mm in Sources */,
+				3DBAAB32A90ECFBF836712AC /* MainViewController.mm in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		424153ED3CD079DB4DB459AF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				254535C656DC6F85A8E4DBD1 /* UIKit.framework in Frameworks */,
+				A1C450DEB50DF1EC2656D2CF /* Foundation.framework in Frameworks */,
+				EB9448FF6FFB462EDC6AB8C7 /* CoreGraphics.framework in Frameworks */,
+				1F26F8E74E26236D93A21A6D /* QuartzCore.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		285BB1C1430063331E9F5DD0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				59E2FFD46D0C7CF9B2EE75D0 /* HUDTestDaemon.plist in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C5EE3FDCCA3D698429AE8B5D /* HUDTest */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F2F62AAE534BA46EC59716F3 /* Build configuration list for PBXNativeTarget "HUDTest" */;
+			buildPhases = (
+				7A70D71C385290AF96BF1031 /* Sources */,
+				424153ED3CD079DB4DB459AF /* Frameworks */,
+				285BB1C1430063331E9F5DD0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HUDTest;
+			productName = HUDTest;
+			productReference = 8EB2683D412FEDBE59F4EC85 /* HUDTest.app */;
+			productType = "com.apple.product-type.application";
+		};
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 1500;
+			};
+			buildConfigurationList = 7EF2517A8FE63F4681EC5EEA /* Build configuration list for PBXProject "HUDTest" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 518DA81DB9B99529C0C0AEBE;
+			productRefGroup = 2F3A6B1E78F896718625FF06 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C5EE3FDCCA3D698429AE8B5D /* HUDTest */,
+			);
+		};
+		969595A508627F35A110362C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;,
+				CLANG_ENABLE_OBJC_ARC = YES;,
+				CLANG_ENABLE_OBJC_WEAK = YES;,
+				GCC_C_LANGUAGE_STANDARD = gnu17;,
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;,
+				ONLY_ACTIVE_ARCH = YES;,
+				SDKROOT = iphoneos;,
+				TARGETED_DEVICE_FAMILY = 1;,
+				DEBUG_INFORMATION_FORMAT = dwarf;
+			};
+			name = Debug;
+		};
+		4C95F91A6D5CD87BB5DB8FDD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;,
+				CLANG_ENABLE_OBJC_ARC = YES;,
+				CLANG_ENABLE_OBJC_WEAK = YES;,
+				GCC_C_LANGUAGE_STANDARD = gnu17;,
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;,
+				ONLY_ACTIVE_ARCH = YES;,
+				SDKROOT = iphoneos;,
+				TARGETED_DEVICE_FAMILY = 1;,
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";,
+				GCC_OPTIMIZATION_LEVEL = s;
+			};
+			name = Release;
+		};
+		A3FD2624D90AA76C1E18FB70 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;,
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";,
+				CLANG_ENABLE_MODULES = YES;,
+				CLANG_ENABLE_OBJC_ARC = YES;,
+				CLANG_ENABLE_OBJC_WEAK = YES;,
+				CODE_SIGN_ENTITLEMENTS = "HUDTest/HUDTest.entitlements";,
+				CODE_SIGN_IDENTITY = "";,
+				CODE_SIGN_STYLE = Manual;,
+				CODE_SIGNING_REQUIRED = NO;,
+				CURRENT_PROJECT_VERSION = 1;,
+				GCC_C_LANGUAGE_STANDARD = gnu17;,
+				GENERATE_INFOPLIST_FILE = NO;,
+				HEADER_SEARCH_PATHS = (
+				"$(inherited)",
+				"$(SRCROOT)/HUDTest/headers",
+			);,
+				INFOPLIST_FILE = "HUDTest/Info.plist";,
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;,
+				LD_RUNPATH_SEARCH_PATHS = (
+				"$(inherited)",
+				"@executable_path/Frameworks",
+			);,
+				MARKETING_VERSION = 0.1.0;,
+				OTHER_LDFLAGS = (
+				"$(inherited)",
+				"-weak_framework",
+				BackBoardServices,
+				"-weak_framework",
+				GraphicsServices,
+				"-weak_framework",
+				SpringBoardServices,
+			);,
+				PRODUCT_BUNDLE_IDENTIFIER = com.guhailong.hudtest;,
+				PRODUCT_NAME = "$(TARGET_NAME)";,
+				SDKROOT = iphoneos;,
+				TARGETED_DEVICE_FAMILY = 1;,
+				DEBUG_INFORMATION_FORMAT = dwarf;
+			};
+			name = Debug;
+		};
+		CB4CAEBFF1A865FD02635BC0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;,
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";,
+				CLANG_ENABLE_MODULES = YES;,
+				CLANG_ENABLE_OBJC_ARC = YES;,
+				CLANG_ENABLE_OBJC_WEAK = YES;,
+				CODE_SIGN_ENTITLEMENTS = "HUDTest/HUDTest.entitlements";,
+				CODE_SIGN_IDENTITY = "";,
+				CODE_SIGN_STYLE = Manual;,
+				CODE_SIGNING_REQUIRED = NO;,
+				CURRENT_PROJECT_VERSION = 1;,
+				GCC_C_LANGUAGE_STANDARD = gnu17;,
+				GENERATE_INFOPLIST_FILE = NO;,
+				HEADER_SEARCH_PATHS = (
+				"$(inherited)",
+				"$(SRCROOT)/HUDTest/headers",
+			);,
+				INFOPLIST_FILE = "HUDTest/Info.plist";,
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;,
+				LD_RUNPATH_SEARCH_PATHS = (
+				"$(inherited)",
+				"@executable_path/Frameworks",
+			);,
+				MARKETING_VERSION = 0.1.0;,
+				OTHER_LDFLAGS = (
+				"$(inherited)",
+				"-weak_framework",
+				BackBoardServices,
+				"-weak_framework",
+				GraphicsServices,
+				"-weak_framework",
+				SpringBoardServices,
+			);,
+				PRODUCT_BUNDLE_IDENTIFIER = com.guhailong.hudtest;,
+				PRODUCT_NAME = "$(TARGET_NAME)";,
+				SDKROOT = iphoneos;,
+				TARGETED_DEVICE_FAMILY = 1;,
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+			};
+			name = Release;
+		};
+		7EF2517A8FE63F4681EC5EEA /* Build configuration list for PBXProject "HUDTest" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				969595A508627F35A110362C /* Debug */,
+				4C95F91A6D5CD87BB5DB8FDD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F2F62AAE534BA46EC59716F3 /* Build configuration list for PBXNativeTarget "HUDTest" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A3FD2624D90AA76C1E18FB70 /* Debug */,
+				CB4CAEBFF1A865FD02635BC0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}

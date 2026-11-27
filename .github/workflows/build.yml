@@ -1,0 +1,85 @@
+# HUD Test — TrollStore cloud build (Phase 2 minimal HUD test)
+# Modelled on TrollLyricsDesk's build.yml (macOS runner + zsign, no secrets,
+# no Mac needed): xcodebuild archives unsigned, then zsign signs the single
+# binary with the HUD entitlements, then the .app is zipped into an .ipa.
+# Push to main runs it; the IPA + dSYM land in the run's Artifacts.
+name: Build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Xcode version
+        run: xcodebuild -version
+
+      - name: Install zsign
+        # zsign (Homebrew, MIT): reads Xcode 26.6 Mach-O where ldid fails;
+        # ad-hoc signing (-a) needs no certificate or key, like ldid.
+        run: |
+          brew update
+          brew install zsign
+          brew list --versions zsign
+          zsign -v
+
+      - name: Archive (unsigned)
+        run: |
+          xcodebuild -project HUDTest.xcodeproj \
+            -scheme HUDTest \
+            -configuration Release \
+            -archivePath build/HUDTest.xcarchive \
+            archive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
+
+      - name: Verify archive layout
+        run: |
+          APP=build/HUDTest.xcarchive/Products/Applications/HUDTest.app
+          ls -la "$APP"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$APP/Info.plist"
+          test -f "$APP/HUDTestDaemon.plist" && echo "daemon plist template bundled"
+          ls -la build/HUDTest.xcarchive/dSYMs/
+
+      - name: Sign with zsign (TrollStore)
+        run: |
+          APP=build/HUDTest.xcarchive/Products/Applications/HUDTest.app
+          zsign -a -f -e HUDTest/HUDTest.entitlements "$APP/HUDTest"
+          echo "--- app entitlements ---"
+          codesign -d --entitlements - "$APP/HUDTest"
+
+      - name: Package IPA
+        run: |
+          rm -rf Payload HUD-Test-0.1.0.ipa
+          mkdir Payload
+          cp -r build/HUDTest.xcarchive/Products/Applications/HUDTest.app Payload/
+          zip -qr HUD-Test-0.1.0.ipa Payload
+          ls -la HUD-Test-0.1.0.ipa
+          unzip -l HUD-Test-0.1.0.ipa
+
+      - name: Package dSYM
+        run: |
+          ls -la build/HUDTest.xcarchive/dSYMs/
+          rm -f HUD-Test-0.1.0-dSYM.zip
+          zip -qr HUD-Test-0.1.0-dSYM.zip build/HUDTest.xcarchive/dSYMs
+          ls -la HUD-Test-0.1.0-dSYM.zip
+          unzip -l HUD-Test-0.1.0-dSYM.zip
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HUD-Test-0.1.0
+          path: HUD-Test-0.1.0.ipa
+
+      - name: Upload dSYM artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HUD-Test-0.1.0-dSYM
+          path: HUD-Test-0.1.0-dSYM.zip
