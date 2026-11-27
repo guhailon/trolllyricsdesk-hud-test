@@ -34,7 +34,7 @@
     [self.view addSubview:_titleLabel];
 
     UILabel *subLabel = [[UILabel alloc] init];
-    subLabel.text = @"Backboard-hosted window test — no lyrics, no touch.";
+    subLabel.text = @"Backboard-hosted lyrics window — live lyrics from the main app.";
     subLabel.font = [UIFont systemFontOfSize:13];
     subLabel.textColor = [UIColor secondaryLabelColor];
     subLabel.textAlignment = NSTextAlignmentCenter;

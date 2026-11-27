@@ -1,10 +1,10 @@
-# HUD Test 0.2.0 — device test plan
+# HUD Test 0.2.1 — device test plan
 
 Target phone: iPhone 11 / iOS 16.5 / Dopamine (rootless, TrollStore).
 Test app: **HUD Test** (`com.guhailong.hudtest`), installed from
-`HUD-Test-0.2.0.ipa` via TrollStore.
+`HUD-Test-0.2.1.ipa` via TrollStore.
 
-## Prerequisites (0.2.0 — read first)
+## Prerequisites (0.2.1 — read first)
 
 The lyrics in this build do **not** come from the HUD app itself. The
 snapshot is written by the **main app 桌面歌詞 1.0.6 / build 28**
@@ -16,7 +16,7 @@ So before testing:
    confirm its own floating window shows lyrics.
 2. Play music in **汽水音樂** (the player the snapshot engine was built
    against) and leave it playing.
-3. Then install `HUD-Test-0.2.0.ipa` via TrollStore, open **HUD Test**,
+3. Then install `HUD-Test-0.2.1.ipa` via TrollStore, open **HUD Test**,
    tap **Enable HUD daemon**. The pill should show the live lyric line,
    not the test text.
 
@@ -37,7 +37,29 @@ HUD TEST
 T+123s · UNLOCKED
 ```
 
-## The lyric test matrix (0.2.0 — the new work)
+## (0) Regression: reinstall over a stale 0.2.0 plist — do this FIRST
+
+This is the one thing 0.2.1 exists to fix, so it runs before the lyric
+matrix. The phone currently has **0.2.0 installed, with its old daemon
+plist still on disk** (pointing at the pre-reinstall container path that
+no longer exists).
+
+- **Do:** install `HUD-Test-0.2.1.ipa` via TrollStore (reinstall over
+  0.2.0 — do **not** delete anything by hand, do **not** remove the old
+  plist), open **HUD Test**, tap **Enable HUD daemon** **once**.
+- **Look for:** status reads **Daemon: RUNNING (pid N)** and the pill
+  appears — with one tap, no manual file deletion, no second Enable.
+- **Log proves it:** a `main: rewriting daemon plist (always on Enable)
+  old=<old container path> -> new=<new container path>` line (the old
+  value must be the stale 0.2.0 path, the new value the 0.2.1 path),
+  then `main: launchctl unload (best-effort before reload)`, then
+  `main: launchctl load …`, then `main: daemon started after launchctl
+  load (3s check)` and `hud: start pid …`. If instead the log shows
+  `main: daemon did not start after launchctl load (3s check)` and the
+  status stays NOT RUNNING, 0.2.1 has **failed** — send the full log.
+- **Then:** run the lyric matrix (a)–(e) below as usual.
+
+## The lyric test matrix (0.2.0 — the new work, carried into 0.2.1)
 
 Do the items in order. For each: what to do, what to look for, and which
 log lines prove it (the app shows the log; **Refresh log** re-reads it).

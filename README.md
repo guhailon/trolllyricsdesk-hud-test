@@ -4,7 +4,7 @@ A standalone test app that answers one question: **can a root launchd daemon
 hold a system-level floating window visible on the home screen, across app
 switches and lock/unlock, with zero dependencies?**
 
-- Bundle ID `com.guhailong.hudtest`, version 0.2.0 / build 2, "HUD Test".
+- Bundle ID `com.guhailong.hudtest`, version 0.2.1 / build 3, "HUD Test".
 - Same binary, two modes: no argument = a simple settings page (enable/disable
   the daemon, show its status from the PID file, show its log); `-hud` = the
   HUD daemon (hand-initialized UIKit, one-time window registration, never
@@ -13,7 +13,7 @@ switches and lock/unlock, with zero dependencies?**
   TrollLyricsDesk app (1.0.6/build 28) is playing music: current line in
   bold, song title (`歌名 · 歌手`) above it, previous/next line dimmed
   below — read once a second from the shared App Group snapshot
-  (`lyric.snapshot`, see `docs/RUN_0.2.0.md`). With no music / no snapshot
+  (`lyric.snapshot`, see `docs/RUN_0.2.1.md`). With no music / no snapshot
   it falls back to the old test text (`HUD TEST / T+Ns · UNLOCKED`), never
   a blank window. **Still no MediaRemote, no LRCLIB, no activation, no
   touch in the daemon** — the snapshot is written by the main app, the
@@ -118,8 +118,8 @@ hidden_files/       reference clones — NEVER pushed (see .gitignore)
 
 ## Build
 
-Push to `hud-0.2.0` → GitHub Actions builds on `macos-latest` and uploads
-`HUD-Test-0.2.0.ipa` + `HUD-Test-0.2.0-dSYM.zip` as run artifacts. No
+Push to `hud-0.2.1` → GitHub Actions builds on `macos-latest` and uploads
+`HUD-Test-0.2.1.ipa` + `HUD-Test-0.2.1-dSYM.zip` as run artifacts. No
 secrets needed. This VM has no Xcode, so a local "build" is the self-check
 only:
 

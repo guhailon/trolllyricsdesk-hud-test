@@ -85,8 +85,8 @@ check("$(MARKETING_VERSION)" in read(os.path.join(SRC, "Info.plist")),
       "Info.plist uses $(MARKETING_VERSION)")
 check("$(CURRENT_PROJECT_VERSION)" in read(os.path.join(SRC, "Info.plist")),
       "Info.plist uses $(CURRENT_PROJECT_VERSION)")
-check("MARKETING_VERSION = 0.2.0" in pbx_text, "pbxproj MARKETING_VERSION = 0.2.0")
-check("CURRENT_PROJECT_VERSION = 2" in pbx_text, "pbxproj CURRENT_PROJECT_VERSION = 2")
+check("MARKETING_VERSION = 0.2.1" in pbx_text, "pbxproj MARKETING_VERSION = 0.2.1")
+check("CURRENT_PROJECT_VERSION = 3" in pbx_text, "pbxproj CURRENT_PROJECT_VERSION = 3")
 check("PRODUCT_BUNDLE_IDENTIFIER = com.guhailong.hudtest" in pbx_text,
       "pbxproj bundle ID com.guhailong.hudtest")
 

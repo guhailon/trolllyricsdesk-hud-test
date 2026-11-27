@@ -104,16 +104,47 @@ void SetHUDEnabled(BOOL isEnabled)
     NSString *launchctl = HUDLaunchctlPath();
 
     if (isEnabled) {
-        if (![[NSFileManager defaultManager] fileExistsAtPath:plistPath]) {
-            HUDLog(@"main: installing daemon plist at %@", plistPath);
-            if (!HUDInstallDaemonPlist()) {
-                HUDLog(@"main: daemon plist install FAILED, falling back to direct spawn");
-            }
+        // 0.2.1: ALWAYS rewrite the daemon plist on Enable. The old
+        // "install only if missing" rule left a stale plist behind after
+        // a TrollStore reinstall (container UUID changed, so the old
+        // ProgramArguments[0] pointed at a binary that no longer exists;
+        // launchctl load still exits 0 without ever starting it).
+        // Rewriting is idempotent: same path in, same plist out.
+        NSString *oldArg0 = nil;
+        NSDictionary *oldPlist = [[NSDictionary alloc] initWithContentsOfFile:plistPath];
+        NSArray *oldArgs = oldPlist[@"ProgramArguments"];
+        if ([oldArgs isKindOfClass:[NSArray class]] && oldArgs.count > 0 &&
+            [oldArgs[0] isKindOfClass:[NSString class]]) {
+            oldArg0 = oldArgs[0];
+        }
+        NSString *exePath = HUDExecutablePath();
+        HUDLog(@"main: daemon plist ProgramArguments[0] old=%@ new=%@",
+               oldArg0 ?: @"(no old plist / unreadable)", exePath);
+        HUDLog(@"main: rewriting daemon plist (always on Enable) old=%@ -> new=%@",
+               oldArg0 ?: @"(no old plist / unreadable)", exePath);
+        if (!HUDInstallDaemonPlist()) {
+            HUDLog(@"main: daemon plist install FAILED, falling back to direct spawn");
         }
         if ([[NSFileManager defaultManager] fileExistsAtPath:plistPath] && launchctl) {
+            // launchd may still hold the old job from the stale plist:
+            // unload first (best-effort, rc ignored), then load.
+            char *unloadArgs[] = { (char *)[launchctl UTF8String], (char *)"unload", (char *)[plistPath UTF8String], NULL };
+            int unloadRc = HUDSpawnAsRoot([launchctl UTF8String], unloadArgs, YES);
+            HUDLog(@"main: launchctl unload (best-effort before reload) rc %d", unloadRc);
             char *args[] = { (char *)[launchctl UTF8String], (char *)"load", (char *)[plistPath UTF8String], NULL };
             HUDSpawnAsRoot([launchctl UTF8String], args, YES);
             HUDLog(@"main: launchctl load %@", plistPath);
+            // Give launchd a moment to start the daemon, then say so
+            // plainly either way. This blocks the caller for 3s: the
+            // Enable button calls SetHUDEnabled on a background queue,
+            // and the SpringBoard-relaunch path only delays killing the
+            // old instance by 3s — both acceptable (see docs/RUN_0.2.1.md).
+            [NSThread sleepForTimeInterval:3.0];
+            if (IsHUDEnabled()) {
+                HUDLog(@"main: daemon started after launchctl load (3s check)");
+            } else {
+                HUDLog(@"main: daemon did not start after launchctl load (3s check)");
+            }
             return;
         }
         // Fallback (same as TrollSpeed when there is no plist): spawn -hud
