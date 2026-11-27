@@ -8,9 +8,11 @@
 //   - unlocked: unhide the view, restart the timer.
 //   - NO rebuild, NO re-register, NO re-sent system settings.
 // Additions for this test (new code):
-//   - UIApplicationProtectedDataDidBecomeAvailableNotification as a second
+//   - UIApplicationProtectedDataDidBecomeAvailable as a second
 //     unlock trigger (TrollLyricsDesk never subscribed to it; its 4s poll
-//     could expire — see ARCHITECTURE_ANALYSIS.md §6);
+//     could expire — see ARCHITECTURE_ANALYSIS.md §6). NOTE: in the
+//     iPhoneOS 26.5 SDK the constant has no "Notification" suffix;
+//     the old suffixed name does not compile.
 //   - uninstall self-cleanup: if the main app is gone, unload + remove
 //     the daemon plist (a TrollStore IPA has no .deb prerm) and exit;
 //   - the content is test-only: fixed string + seconds-since-start +
@@ -142,7 +144,7 @@ static void SpringBoardLockStatusChanged(
     // isProtectedDataAvailable for ~4s and could miss a slow unlock.
     [[NSNotificationCenter defaultCenter] addObserver:self
                                              selector:@selector(protectedDataDidBecomeAvailable:)
-                                                 name:UIApplicationProtectedDataDidBecomeAvailableNotification
+                                                 name:UIApplicationProtectedDataDidBecomeAvailable
                                                object:nil];
 }
 

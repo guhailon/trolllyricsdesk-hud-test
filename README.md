@@ -58,7 +58,7 @@ TrollStore installs:
 
 New code (© 2026 顾海龙集团): `HUDLog`, `HUDPaths` (rootless path rules),
 the `-install-daemon` mode, the main-app settings page, the
-`UIApplicationProtectedDataDidBecomeAvailableNotification` second unlock
+`UIApplicationProtectedDataDidBecomeAvailable` second unlock
 trigger, and the uninstall self-cleanup (a TrollStore IPA has no `.deb`
 prerm, so the daemon removes its own plist when the app is deleted).
 
