@@ -53,6 +53,19 @@ defined = set(re.findall(r"^\t\t([0-9A-F]{24}) /\*", pbx_text, re.M))
 referenced = set(re.findall(r"\b([0-9A-F]{24})\b", pbx_text))
 check(not (referenced - defined), "all pbxproj UUID references defined")
 
+# --- 1b. every quoted #import resolves to a file in the project -------------
+missing_imports = []
+for dirpath, _dirs, files in os.walk(SRC):
+    for fn in files:
+        if fn.endswith((".mm", ".h")):
+            for m in re.finditer(r'#import\s+"([^"]+)"', read(os.path.join(dirpath, fn))):
+                imp = m.group(1)
+                if not (os.path.exists(os.path.join(SRC, imp))
+                        or os.path.exists(os.path.join(SRC, "headers", imp))):
+                    missing_imports.append(f"{fn}: {imp}")
+check(not missing_imports,
+      f"all quoted imports resolve (missing: {missing_imports})")
+
 # --- 2. no hardcoded version in source --------------------------------------
 # Version lives only in project.pbxproj (MARKETING_VERSION / CURRENT_PROJECT_VERSION)
 # and is read from the bundle at runtime (MainViewController). Info.plist uses

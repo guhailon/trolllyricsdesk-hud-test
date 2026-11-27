@@ -166,6 +166,13 @@
 			path = "SpringBoardServices.h";
 			sourceTree = "<group>";
 		};
+		E959A4D5B26C84890CCCBC5C /* SBSAccessibilityWindowHostingController.h */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.h;
+			name = "SBSAccessibilityWindowHostingController.h";
+			path = "SBSAccessibilityWindowHostingController.h";
+			sourceTree = "<group>";
+		};
 		E438DDC214025D749C7B059A /* UIApplication+Private.h */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.c.h;
@@ -366,6 +373,7 @@
 			children = (
 				B4865246624EDBCE5F301E26 /* BackboardServices.h */,
 				C487D68F8486E38FBA3EEA87 /* SpringBoardServices.h */,
+				E959A4D5B26C84890CCCBC5C /* SBSAccessibilityWindowHostingController.h */,
 				E438DDC214025D749C7B059A /* UIApplication+Private.h */,
 				2E4E7B3BC910CEE2196EACC7 /* UIWindow+Private.h */,
 				015060759D8A80EF4748D883 /* LSApplicationProxy.h */,
